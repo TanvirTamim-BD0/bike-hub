@@ -1,0 +1,15 @@
+<?php
+use Illuminate\Database\Migrations\Migration;use Illuminate\Database\Schema\Blueprint;use Illuminate\Support\Facades\Schema;
+return new class extends Migration {
+ public function up():void{
+ Schema::create('brands',function(Blueprint $t){$t->id();$t->string('name');$t->string('slug')->unique();$t->string('logo')->nullable();$t->boolean('status')->default(true);$t->timestamps();});
+ Schema::create('categories',function(Blueprint $t){$t->id();$t->string('name');$t->string('slug')->unique();$t->boolean('status')->default(true);$t->timestamps();});
+ Schema::create('bikes',function(Blueprint $t){$t->id();$t->foreignId('brand_id')->constrained()->cascadeOnDelete();$t->foreignId('category_id')->constrained()->cascadeOnDelete();$t->string('title');$t->string('slug')->unique();$t->string('model_name')->nullable();$t->unsignedSmallInteger('year');$t->unsignedSmallInteger('engine_cc');$t->unsignedInteger('mileage')->nullable();$t->string('condition');$t->string('fuel_type');$t->string('transmission');$t->string('color')->nullable();$t->decimal('price',12,2);$t->decimal('old_price',12,2)->nullable();$t->longText('description');$t->string('location');$t->boolean('featured')->default(false);$t->string('status')->default('draft');$t->unsignedInteger('stock')->default(1);$t->timestamps();});
+ Schema::create('bike_images',function(Blueprint $t){$t->id();$t->foreignId('bike_id')->constrained()->cascadeOnDelete();$t->string('image_path');$t->unsignedInteger('sort_order')->default(0);$t->boolean('is_primary')->default(false);$t->timestamps();});
+ Schema::create('sliders',function(Blueprint $t){$t->id();$t->string('title');$t->string('subtitle')->nullable();$t->string('button_text')->nullable();$t->string('button_url')->nullable();$t->string('image_path');$t->unsignedInteger('sort_order')->default(0);$t->boolean('status')->default(true);$t->timestamps();});
+ Schema::create('orders',function(Blueprint $t){$t->id();$t->foreignId('user_id')->constrained()->cascadeOnDelete();$t->string('order_number')->unique();$t->string('customer_name');$t->string('phone');$t->text('address');$t->decimal('subtotal',12,2);$t->decimal('shipping_fee',12,2)->default(0);$t->decimal('total',12,2);$t->string('payment_method')->default('cod');$t->string('payment_status')->default('pending');$t->string('status')->default('pending');$t->text('notes')->nullable();$t->timestamps();});
+ Schema::create('order_items',function(Blueprint $t){$t->id();$t->foreignId('order_id')->constrained()->cascadeOnDelete();$t->foreignId('bike_id')->nullable()->constrained()->nullOnDelete();$t->string('bike_title');$t->decimal('price',12,2);$t->unsignedInteger('quantity')->default(1);$t->timestamps();});
+ Schema::create('site_settings',function(Blueprint $t){$t->id();$t->string('key')->unique();$t->text('value')->nullable();$t->timestamps();});
+ }
+ public function down():void{foreach(['site_settings','order_items','orders','sliders','bike_images','bikes','categories','brands'] as $table)Schema::dropIfExists($table);}
+};

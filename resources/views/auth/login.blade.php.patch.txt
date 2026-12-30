@@ -1,0 +1,5 @@
+Laravel Breeze/standard auth views are required. Install Laravel Breeze for complete authentication UI:
+composer require laravel/breeze --dev
+php artisan breeze:install blade
+php artisan migrate
+Then merge this package's migrations and routes.

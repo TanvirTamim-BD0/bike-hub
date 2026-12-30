@@ -1,0 +1,4 @@
+Add this middleware alias inside `withMiddleware` in bootstrap/app.php:
+    $middleware->alias([
+        'admin' => \\App\\Http\\Middleware\\AdminMiddleware::class,
+    ]);

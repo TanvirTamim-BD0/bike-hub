@@ -1,0 +1,4 @@
+@extends('admin.layout')
+@section('content')
+<div class="d-flex justify-content-between mb-4"><h1>Homepage Sliders</h1><a class="btn btn-warning" href="{{ route('admin.sliders.create') }}">+ Add Banner</a></div><div class="card table-responsive"><table class="table align-middle"><thead><tr><th>Banner</th><th>Order</th><th>Status</th><th>Actions</th></tr></thead><tbody>@foreach($sliders as $s)<tr><td><img src="{{ Storage::url($s->image_path) }}" width="140" class="rounded me-2">{{ $s->title }}</td><td>{{ $s->sort_order }}</td><td>{{ $s->status?'Active':'Hidden' }}</td><td><a class="btn btn-sm btn-outline-primary" href="{{ route('admin.sliders.edit',$s) }}">Edit</a><form class="d-inline" method="POST" action="{{ route('admin.sliders.destroy',$s) }}">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr>@endforeach</tbody></table></div>{{ $sliders->links() }}
+@endsection

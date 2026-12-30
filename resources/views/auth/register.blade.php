@@ -1,0 +1,4 @@
+@extends('layouts.store')
+@section('content')
+<div class="container py-5" style="max-width:520px"><div class="card card-body p-4"><h1>Create Account</h1><p class="text-muted">Join BikeHub and find your ride.</p><form method="POST" action="{{ route('register') }}">@csrf<label>Name</label><input class="form-control mb-3" name="name" value="{{ old('name') }}" required><label>Email</label><input class="form-control mb-3" type="email" name="email" value="{{ old('email') }}" required><label>Password</label><input class="form-control mb-3" type="password" name="password" required><label>Confirm Password</label><input class="form-control mb-3" type="password" name="password_confirmation" required><button class="btn btn-warning w-100">Register</button></form><p class="mt-3 mb-0">Already registered? <a href="{{ route('login') }}">Login</a></p></div></div>
+@endsection
